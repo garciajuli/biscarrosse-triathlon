@@ -1,0 +1,33 @@
+---
+/**
+ * Carte d'un partenaire : son logo, en lien vers son site s'il est renseigné.
+ * Niveaux de gris par défaut, couleurs au survol (cf. Partenaires.astro).
+ */
+import { withBase } from '../../lib/content';
+
+interface Props {
+  nom: string;
+  logo: string;
+  lien?: string | null;
+  /** Partenaire principal : carte et logo plus grands. */
+  principal?: boolean;
+}
+const { nom, logo, lien, principal = false } = Astro.props;
+
+const carte = `group flex w-full items-center justify-center rounded-card border border-navy-100 bg-white px-6 transition duration-200 ${
+  principal ? 'h-36 sm:h-40' : 'h-24 sm:h-28'
+}`;
+const image = `${principal ? 'max-h-20 sm:max-h-24' : 'max-h-12 sm:max-h-14'} w-auto max-w-full object-contain grayscale opacity-70 transition duration-200 group-hover:grayscale-0 group-hover:opacity-100`;
+---
+
+{
+  lien ? (
+    <a href={lien} target="_blank" rel="noopener noreferrer" class={`${carte} hover:-translate-y-0.5 hover:border-ocean-200 hover:shadow-soft`}>
+      <img src={withBase(logo)} alt={nom} class={image} loading="lazy" />
+    </a>
+  ) : (
+    <div class={carte}>
+      <img src={withBase(logo)} alt={nom} class={image} loading="lazy" />
+    </div>
+  )
+}

@@ -1,34 +1,69 @@
 ---
 /**
- * Reprise du bloc-marque de la trifonction : nom en capitales condensées,
- * vague, puis « Triathlon » en italique. Hérite de currentColor.
+ * Bloc-marque du club. Sans logo déposé au CMS : reprise du bloc-marque de la
+ * trifonction (nom en capitales condensées, vague, « Triathlon » en italique),
+ * qui hérite de currentColor. Avec un logo : l'image, suivie du nom si la case
+ * « Afficher le nom » est cochée.
+ *
+ * `fond` dit sur quoi le logo est posé :
+ * - `sombre` (pied de page) : la version claire du logo si elle existe ;
+ * - `auto` (en-tête) : les deux versions sont rendues, et le CSS du header
+ *   montre la claire sur le héros sombre, la normale une fois le nav devenu blanc.
  */
+import { site, withBase } from '../../lib/content';
+
 interface Props {
   class?: string;
   taille?: 'sm' | 'md';
+  fond?: 'auto' | 'sombre';
 }
-const { class: className = '', taille = 'md' } = Astro.props;
+const { class: className = '', taille = 'md', fond = 'auto' } = Astro.props;
 
 const nom = taille === 'md' ? 'text-[1.05rem] sm:text-xl' : 'text-[0.9rem]';
 const sous = taille === 'md' ? 'text-[0.95rem] sm:text-lg' : 'text-[0.8rem]';
+const hauteur = taille === 'md' ? 'h-11 sm:h-12' : 'h-9';
+
+const image = site.logo?.image ? withBase(site.logo.image) : null;
+const imageClaire = site.logo?.image_claire ? withBase(site.logo.image_claire) : null;
+const afficherNom = !image || site.logo?.afficher_nom !== false;
+/* Logo seul : l'image porte le nom du club pour les lecteurs d'écran. */
+const alt = afficherNom ? '' : site.nom;
 ---
 
-<span class={`flex flex-col leading-none ${className}`}>
-  <span class={`font-display font-semibold uppercase tracking-[0.055em] ${nom}`}>
-    Biscarrosse Olympique
-  </span>
-  <span class="mt-0.5 flex items-center gap-1.5">
-    <svg
-      viewBox="0 0 62 12"
-      class="h-2.5 w-[3.1rem] shrink-0"
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.8"
-      stroke-linecap="round"
-    >
-      <path d="M1 7.6c6-5.2 11-5.2 16 0s10 5.2 16 0 11-5.2 16 0 8 3.2 12 .4" opacity=".95" />
-    </svg>
-    <span class={`font-serif italic ${sous}`}>Triathlon</span>
-  </span>
+<span class={`flex items-center gap-3 ${className}`}>
+  {
+    image &&
+      (fond === 'sombre' ? (
+        <img src={imageClaire ?? image} alt={alt} class={`${hauteur} w-auto shrink-0`} />
+      ) : (
+        <span class:list={['logo-images shrink-0', { 'a-version-claire': imageClaire }]}>
+          <img src={image} alt={alt} class={`logo-normal ${hauteur} w-auto`} />
+          {imageClaire && <img src={imageClaire} alt={alt} class={`logo-clair ${hauteur} w-auto`} />}
+        </span>
+      ))
+  }
+
+  {
+    afficherNom && (
+      <span class="flex flex-col leading-none">
+        <span class={`font-display font-semibold uppercase tracking-[0.055em] ${nom}`}>
+          Biscarrosse Olympique
+        </span>
+        <span class="mt-0.5 flex items-center gap-1.5">
+          <svg
+            viewBox="0 0 62 12"
+            class="h-2.5 w-[3.1rem] shrink-0"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+          >
+            <path d="M1 7.6c6-5.2 11-5.2 16 0s10 5.2 16 0 11-5.2 16 0 8 3.2 12 .4" opacity=".95" />
+          </svg>
+          <span class={`font-serif italic ${sous}`}>Triathlon</span>
+        </span>
+      </span>
+    )
+  }
 </span>

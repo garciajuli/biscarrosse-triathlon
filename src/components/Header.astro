@@ -114,6 +114,24 @@ const { annonce, nav, nom } = site;
     color: var(--color-navy-800);
   }
 
+  /* Héros clair (accueil, 404 : `bg-shore`) : texte foncé dès le haut de page,
+     sinon le nav blanc disparaît sur le fond clair. */
+  :global(body:has(#contenu > .bg-shore:first-child)) #nav {
+    color: var(--color-navy-800);
+  }
+
+  /* Logo du club : version claire seulement en haut d'une page à héros sombre,
+     version normale partout ailleurs (nav blanc, héros clair). */
+  #nav :global(.logo-clair) {
+    display: none;
+  }
+  :global(body:not(:has(#contenu > .bg-shore:first-child))) #nav:not(.is-stuck, .menu-ouvert) :global(.a-version-claire .logo-normal) {
+    display: none;
+  }
+  :global(body:not(:has(#contenu > .bg-shore:first-child))) #nav:not(.is-stuck, .menu-ouvert) :global(.a-version-claire .logo-clair) {
+    display: block;
+  }
+
   #burger[aria-expanded='true'] .ligne-1 {
     transform: translateY(5px) rotate(45deg);
   }

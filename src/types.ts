@@ -91,6 +91,28 @@ export interface Site {
     libelle_lien: string;
     lien: string;
   };
+  /** Logo du club ; sans image, le site garde le bloc-marque texte. */
+  logo?: {
+    image?: string | null;
+    /** Version pour fonds sombres (pied de page, haut des pages). */
+    image_claire?: string | null;
+    afficher_nom?: boolean;
+  };
+}
+
+/** Bandeau « partenaires » affiché au-dessus du pied de page (src/data/partenaires.json). */
+export interface Partenaires {
+  actif: boolean;
+  titre?: string | null;
+  intro?: string | null;
+  /** Absent quand la liste est vide (Pages CMS omet les listes vides). */
+  partenaires?: {
+    nom: string;
+    logo?: string | null;
+    lien?: string | null;
+    /** Partenaire principal : logo plus grand, en tête du bandeau. */
+    principal?: boolean;
+  }[];
 }
 
 export interface Home {

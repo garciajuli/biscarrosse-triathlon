@@ -168,6 +168,29 @@ content:
           - { name: description, label: "Description (Google, réseaux)", type: text }
           - { name: image, label: Image de partage (1200×630), type: image }
 
+  # ------------------------------------------------------------ PARTENAIRES
+  - name: partenaires
+    label: Partenaires
+    type: file
+    path: src/data/partenaires.json
+    icon: heart-handshake
+    fields:
+      - { name: actif, label: Afficher la section, type: boolean }
+      - { name: titre, label: Titre, type: string }
+      - { name: intro, label: Phrase d'introduction, type: text }
+      - name: partenaires
+        label: Partenaires
+        type: object
+        list: true
+        fields:
+          - { name: nom, label: Nom du partenaire, type: string }
+          - name: logo
+            label: "Logo (PNG à fond transparent ou SVG)"
+            type: image
+            options: { path: public/uploads/partenaires }
+          - { name: lien, label: "Site web (facultatif)", type: string }
+          - { name: principal, label: "Partenaire principal (logo plus grand)", type: boolean }
+
   # --------------------------------------------------------------- RÉGLAGES
   - name: reglages
     label: Réglages du site
@@ -206,6 +229,19 @@ content:
         fields:
           - { name: libelle, label: Libellé, type: string }
           - { name: lien, label: Lien (ancre ou URL), type: string }
+      - name: logo
+        label: Logo du club
+        type: object
+        fields:
+          - name: image
+            label: "Logo (PNG à fond transparent ou SVG)"
+            type: image
+            options: { path: public/uploads/logo }
+          - name: image_claire
+            label: "Logo version claire, pour fonds sombres (facultatif)"
+            type: image
+            options: { path: public/uploads/logo }
+          - { name: afficher_nom, label: Afficher le nom du club à côté du logo, type: boolean }
       - name: annonce
         label: Bandeau d'annonce
         type: object

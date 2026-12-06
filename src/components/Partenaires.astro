@@ -1,0 +1,54 @@
+---
+/**
+ * Bandeau des partenaires, juste au-dessus du pied de page sur toutes les pages.
+ * Éditable depuis la fiche « Partenaires » de Pages CMS (src/data/partenaires.json).
+ * Masqué si « Afficher la section » est décoché ou si aucun logo n'est déposé.
+ *
+ * Les logos sont en niveaux de gris et reprennent leurs couleurs au survol :
+ * des marques très différentes restent ainsi sobres côte à côte.
+ */
+import PartenaireLogo from './ui/PartenaireLogo.astro';
+import { partenaires } from '../lib/content';
+
+/* Un partenaire sans logo n'a rien à montrer dans un bandeau de logos. */
+const liste = (partenaires.partenaires ?? []).filter((p): p is typeof p & { logo: string } => !!p.logo);
+const principaux = liste.filter((p) => p.principal);
+const autres = liste.filter((p) => !p.principal);
+
+const visible = partenaires.actif && liste.length > 0;
+---
+
+{
+  visible && (
+    <section id="partenaires" class="scroll-mt-24 border-t border-navy-100 bg-foam-50 py-16 sm:py-20" aria-labelledby="partenaires-titre">
+      <div class="shell">
+        <div class="reveal mx-auto max-w-2xl text-center">
+          <h2 id="partenaires-titre" class="text-3xl text-navy-900 sm:text-4xl">
+            {partenaires.titre || 'Nos partenaires'}
+          </h2>
+          {partenaires.intro && <p class="mt-4 leading-relaxed text-navy-500">{partenaires.intro}</p>}
+        </div>
+
+        {principaux.length > 0 && (
+          <ul class="reveal mt-12 flex flex-wrap justify-center gap-6">
+            {principaux.map((p) => (
+              <li class="w-full sm:w-80">
+                <PartenaireLogo nom={p.nom} logo={p.logo} lien={p.lien} principal />
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {autres.length > 0 && (
+          <ul class:list={['reveal grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5', principaux.length ? 'mt-6' : 'mt-12']}>
+            {autres.map((p) => (
+              <li>
+                <PartenaireLogo nom={p.nom} logo={p.logo} lien={p.lien} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  )
+}

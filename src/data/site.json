@@ -39,5 +39,10 @@
     "texte": "Triathlon de Biscarrosse — dimanche 19 septembre 2027.",
     "libelle_lien": "Voir l'épreuve",
     "lien": "/triathlon"
+  },
+  "logo": {
+    "image": "",
+    "image_claire": "",
+    "afficher_nom": true
   }
 }

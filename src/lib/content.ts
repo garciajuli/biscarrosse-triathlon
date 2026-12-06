@@ -1,11 +1,13 @@
 import homeJson from '../data/home.json';
 import siteJson from '../data/site.json';
 import triathlonJson from '../data/triathlon.json';
-import type { Epreuve, Home, Site } from '../types';
+import partenairesJson from '../data/partenaires.json';
+import type { Epreuve, Home, Partenaires, Site } from '../types';
 
 /** Contenus « singleton » éditables depuis le CMS. */
 export const site = siteJson as Site;
 export const home = homeJson as Home;
+export const partenaires = partenairesJson as Partenaires;
 
 /* `slug` et `discipline` sont structurels (URL, icônes) : on les injecte ici
    plutôt que dans les JSON, pour qu'ils ne soient pas éditables — ni effaçables —
