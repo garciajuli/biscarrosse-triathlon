@@ -2,5 +2,61 @@
   "actif": true,
   "titre": "Nos partenaires",
   "intro": "Merci à celles et ceux qui soutiennent le club et le Triathlon de Biscarrosse.",
-  "partenaires": []
+  "partenaires": [
+    {
+      "nom": "BIKE'S GARAGE",
+      "logo": "/uploads/partenaires/BIKE'S GARAGE.png",
+      "principal": false
+    },
+    {
+      "nom": "BISCAVENTURE",
+      "logo": "/uploads/partenaires/BISCAVENTURE.jpg",
+      "principal": false
+    },
+    {
+      "nom": "E.LECLERC",
+      "logo": "/uploads/partenaires/E.LECLERC.png",
+      "principal": false
+    },
+    {
+      "nom": "ORPI",
+      "logo": "/uploads/partenaires/ORPI.jpg",
+      "principal": false
+    },
+    {
+      "nom": "HISTOIRE DE",
+      "logo": "/uploads/partenaires/HISTOIRE DE.jpg",
+      "principal": false
+    },
+    {
+      "nom": "VERMILION ENERGY",
+      "logo": "/uploads/partenaires/VERMILION ENERGY.JPG",
+      "principal": false
+    },
+    {
+      "nom": "SIBLU",
+      "logo": "/uploads/partenaires/SIBLU.jpg",
+      "principal": false
+    },
+    {
+      "nom": "COMCOM GRANDS LAC",
+      "logo": "/uploads/partenaires/COMCOM GRANDS LACS.png",
+      "principal": false
+    },
+    {
+      "nom": "SIVOM DU BORN",
+      "logo": "/uploads/partenaires/SIVOM DU BORN.jpg",
+      "principal": false
+    },
+    {
+      "nom": "V&B",
+      "logo": "/uploads/partenaires/V&B.png",
+      "principal": false
+    },
+    {
+      "nom": "ZEROD",
+      "logo": "/uploads/partenaires/ZEROD.png",
+      "principal": false
+    }
+  ]
 }
