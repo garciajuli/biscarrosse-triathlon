@@ -34,15 +34,14 @@
       "lien": "/#contact"
     }
   ],
+  "logo": {
+    "image": "/uploads/logo/logoBOTRI.jpg",
+    "afficher_nom": true
+  },
   "annonce": {
     "actif": true,
     "texte": "Triathlon de Biscarrosse — dimanche 19 septembre 2027.",
     "libelle_lien": "Voir l'épreuve",
     "lien": "/triathlon"
-  },
-  "logo": {
-    "image": "",
-    "image_claire": "",
-    "afficher_nom": true
   }
 }
