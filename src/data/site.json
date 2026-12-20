@@ -36,7 +36,7 @@
   ],
   "logo": {
     "image": "/uploads/logo/logoBOTRI.jpg",
-    "afficher_nom": true
+    "afficher_nom": false
   },
   "annonce": {
     "actif": true,
