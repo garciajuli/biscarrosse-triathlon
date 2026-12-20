@@ -25,7 +25,12 @@
       "prix": "Tarif"
     },
     {
-      "nom": "Format  ?"
+      "nom": "RAID",
+      "distances": [
+        {
+          "discipline": "raid"
+        }
+      ]
     },
     {
       "nom": "Triathlon 10-13 ans",
