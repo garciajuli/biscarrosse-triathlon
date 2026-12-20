@@ -31,6 +31,7 @@ const disciplines: { discipline: Discipline; libelle: string }[] = [
   { discipline: 'natation', libelle: 'Natation' },
   { discipline: 'velo', libelle: 'Vélo' },
   { discipline: 'course', libelle: 'Course à pied' },
+  { discipline: 'raid', libelle: 'Raid' },
 ];
 
 /* Par format : l'URL du GPX de chaque discipline renseignée. Un format sans
@@ -171,6 +172,7 @@ const texteAvertissement = avertissement?.trim();
     natation: '#3d86be', // ocean-500
     velo: '#16294b', // navy-800
     course: '#bda36c', // sand-500
+    raid: '#4f7d5c', // vert pin, hors palette : distinct des trois autres
   };
 
   const R = 6371000; // rayon terrestre moyen, en mètres

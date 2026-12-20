@@ -2,7 +2,7 @@ import homeJson from '../data/home.json';
 import siteJson from '../data/site.json';
 import triathlonJson from '../data/triathlon.json';
 import partenairesJson from '../data/partenaires.json';
-import type { Epreuve, Home, Partenaires, Site } from '../types';
+import type { Discipline, Epreuve, Home, Partenaires, Site } from '../types';
 
 /** Contenus « singleton » éditables depuis le CMS. */
 export const site = siteJson as Site;
@@ -18,6 +18,19 @@ export const triathlon = { slug: 'triathlon', discipline: 'triathlon', ...triath
 
 /** Ordre d'affichage des épreuves sur la page d'accueil. */
 export const epreuves: Epreuve[] = [triathlon];
+
+/**
+ * Pictos d'une épreuve : ceux du triathlon, plus la boussole du raid dès qu'un
+ * format ou un parcours GPX de la fiche comporte du raid (format ajouté le même
+ * jour, ex. pour les 20 ans).
+ */
+export function iconesEpreuve(e: Epreuve): Discipline[] {
+  const aRaid =
+    (e.formats ?? []).some((f) => (f.distances ?? []).some((d) => d.discipline === 'raid')) ||
+    (e.traces ?? []).some((t) => t.raid);
+  const icones: Discipline[] = ['natation', 'velo', 'course'];
+  return aRaid ? [...icones, 'raid'] : icones;
+}
 
 /**
  * Préfixe un chemin interne par le `base` du site (utile quand le site est

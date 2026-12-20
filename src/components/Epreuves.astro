@@ -1,12 +1,7 @@
 ---
 import SectionHeader from './ui/SectionHeader.astro';
 import DisciplineIcon from './ui/DisciplineIcon.astro';
-import { epreuves, dateLongue, withBase } from '../lib/content';
-import type { Discipline, Epreuve } from '../types';
-
-const iconesParType: Record<Epreuve['discipline'], Discipline[]> = {
-  triathlon: ['natation', 'velo', 'course'],
-};
+import { epreuves, dateLongue, iconesEpreuve, withBase } from '../lib/content';
 ---
 
 <section id="epreuves" class="scroll-mt-24 bg-white py-20 sm:py-24 lg:py-28">
@@ -29,7 +24,7 @@ const iconesParType: Record<Epreuve['discipline'], Discipline[]> = {
               style={`transition-delay:${i * 100}ms`}
             >
               <div class="flex items-center gap-2.5 text-ocean-500" aria-hidden="true">
-                {iconesParType[e.discipline].map((d) => (
+                {iconesEpreuve(e).map((d) => (
                   <span class="flex h-11 w-11 items-center justify-center rounded-full bg-white ring-1 ring-navy-100">
                     <DisciplineIcon discipline={d} class="h-5 w-5" />
                   </span>

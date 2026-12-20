@@ -118,7 +118,7 @@ content:
               - name: discipline
                 label: Discipline
                 type: select
-                options: { values: [natation, velo, course] }
+                options: { values: [natation, velo, course, raid] }
               - { name: valeur, label: Distance (ex. 750 m), type: string }
           - { name: detail, label: Détail du format, type: text }
           - { name: prix, label: Tarif (ex. 35 €), type: string }
@@ -143,6 +143,12 @@ content:
               extensions: [gpx]
           - name: course
             label: GPX course à pied
+            type: file
+            options:
+              path: public/uploads/parcours
+              extensions: [gpx]
+          - name: raid
+            label: GPX raid
             type: file
             options:
               path: public/uploads/parcours

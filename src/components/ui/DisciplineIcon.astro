@@ -1,6 +1,6 @@
 ---
 interface Props {
-  discipline: 'natation' | 'velo' | 'course' | 'renforcement' | 'multi';
+  discipline: 'natation' | 'velo' | 'course' | 'raid' | 'renforcement' | 'multi';
   class?: string;
 }
 const { discipline, class: className = 'h-6 w-6' } = Astro.props;
@@ -44,6 +44,16 @@ const { discipline, class: className = 'h-6 w-6' } = Astro.props;
         <path d="M11.4 12.6 15 14l1.6 4.2" />
         <path d="M8 10.8 4.4 11.6" />
         <path d="M10.4 17 7.4 20.4" />
+      </>
+    )
+  }
+  {
+    /* Raid : boussole, pour l'orientation et l'enchaînement de disciplines mixtes. */
+    discipline === 'raid' && (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="m15.6 8.4-2.2 5-5 2.2 2.2-5Z" />
+        <path d="M12 3v1.6M12 19.4V21M3 12h1.6M19.4 12H21" />
       </>
     )
   }

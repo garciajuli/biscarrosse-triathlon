@@ -9,7 +9,7 @@ export interface Lien {
 }
 
 /** Disciplines représentées par une icône (cf. DisciplineIcon). */
-export type Discipline = 'natation' | 'velo' | 'course';
+export type Discipline = 'natation' | 'velo' | 'course' | 'raid';
 
 /**
  * Un parcours (un format) : un GPX par discipline, chacun facultatif.
@@ -23,6 +23,8 @@ export interface Trace {
   natation?: string | null;
   velo?: string | null;
   course?: string | null;
+  /** Parcours mixte du raid : un seul GPX. */
+  raid?: string | null;
 }
 
 /** Encart affiché au-dessus de la carte (ex. « tracés provisoires »). */

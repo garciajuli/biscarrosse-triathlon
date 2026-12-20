@@ -4,19 +4,16 @@ import DisciplineIcon from './ui/DisciplineIcon.astro';
 import Button from './ui/Button.astro';
 import Countdown from './Countdown.astro';
 import ParcoursCarte from './ParcoursCarte.astro';
-import { site, epreuves, dateLongue, estAVenir, withBase } from '../lib/content';
-import type { Discipline, Epreuve } from '../types';
+import { site, epreuves, dateLongue, estAVenir, iconesEpreuve, withBase } from '../lib/content';
+import type { Epreuve } from '../types';
 
 interface Props {
   epreuve: Epreuve;
 }
 const { epreuve } = Astro.props;
 
-/* Icônes de discipline selon le type d'épreuve. */
-const iconesParType: Record<Epreuve['discipline'], Discipline[]> = {
-  triathlon: ['natation', 'velo', 'course'],
-};
-const icones = iconesParType[epreuve.discipline];
+/* Icônes de discipline : triathlon, plus le raid s'il est au programme. */
+const icones = iconesEpreuve(epreuve);
 const labelDiscipline = 'Triathlon';
 
 /* Dates : format long FR + compte à rebours si l'épreuve est à venir. */
@@ -266,7 +263,7 @@ const autre = epreuves.find((e) => e.slug !== epreuve.slug);
           class="group inline-flex items-center gap-3 font-display text-lg font-semibold tracking-wide text-ocean-200 uppercase transition-colors hover:text-white"
         >
           <span class="flex items-center gap-1.5 text-ocean-300" aria-hidden="true">
-            {iconesParType[autre.discipline].map((d) => (
+            {iconesEpreuve(autre).map((d) => (
               <DisciplineIcon discipline={d} class="h-5 w-5" />
             ))}
           </span>
