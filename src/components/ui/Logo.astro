@@ -21,24 +21,35 @@ const { class: className = '', taille = 'md', fond = 'auto' } = Astro.props;
 
 const nom = taille === 'md' ? 'text-[1.05rem] sm:text-xl' : 'text-[0.9rem]';
 const sous = taille === 'md' ? 'text-[0.95rem] sm:text-lg' : 'text-[0.8rem]';
-const hauteur = taille === 'md' ? 'h-11 sm:h-12' : 'h-9';
-
 const image = site.logo?.image ? withBase(site.logo.image) : null;
 const imageClaire = site.logo?.image_claire ? withBase(site.logo.image_claire) : null;
 const afficherNom = !image || site.logo?.afficher_nom !== false;
 /* Logo seul : l'image porte le nom du club pour les lecteurs d'écran. */
 const alt = afficherNom ? '' : site.nom;
+
+/* Logo seul : il porte le nom du club, on l'agrandit pour qu'il reste lisible
+   (au plus 64 px dans l'en-tête de 72 px ; plus grand dans le pied de page). */
+const hauteur = !afficherNom
+  ? fond === 'sombre'
+    ? 'h-20 sm:h-24'
+    : 'h-14 sm:h-16'
+  : taille === 'md'
+    ? 'h-11 sm:h-12'
+    : 'h-9';
+/* Badge : coins légèrement arrondis, et marges latérales blanches pour un format
+   plus en longueur que l'image (padding inclus dans la hauteur, pas dans la largeur). */
+const forme = afficherNom ? 'rounded-xl' : 'rounded-xl bg-white px-4 sm:px-5';
 ---
 
 <span class={`flex items-center gap-3 ${className}`}>
   {
     image &&
       (fond === 'sombre' ? (
-        <img src={imageClaire ?? image} alt={alt} class={`${hauteur} w-auto shrink-0`} />
+        <img src={imageClaire ?? image} alt={alt} class={`${hauteur} ${forme} w-auto shrink-0`} />
       ) : (
-        <span class:list={['logo-images shrink-0', { 'a-version-claire': imageClaire }]}>
-          <img src={image} alt={alt} class={`logo-normal ${hauteur} w-auto`} />
-          {imageClaire && <img src={imageClaire} alt={alt} class={`logo-clair ${hauteur} w-auto`} />}
+        <span class:list={['logo-images shrink-0', { 'a-version-claire': imageClaire, 'logo-seul': !afficherNom }]}>
+          <img src={image} alt={alt} class={`logo-normal ${hauteur} ${forme} w-auto`} />
+          {imageClaire && <img src={imageClaire} alt={alt} class={`logo-clair ${hauteur} ${forme} w-auto`} />}
         </span>
       ))
   }

@@ -120,6 +120,19 @@ const { annonce, nav, nom } = site;
     color: var(--color-navy-800);
   }
 
+  /* Logo seul (sans le nom) : en haut de page il déborde du nav en badge, pour que
+     son texte reste lisible ; il reprend la taille du nav dès qu'on défile. */
+  #nav :global(.logo-seul img) {
+    transition: height 0.25s var(--ease-out-soft);
+  }
+  @media (min-width: 640px) {
+    #nav:not(.is-stuck, .menu-ouvert) :global(.logo-seul img) {
+      height: 6.5rem;
+      margin-top: 2.25rem;
+      box-shadow: 0 12px 28px -16px rgb(16 41 75 / 0.45);
+    }
+  }
+
   /* Logo du club : version claire seulement en haut d'une page à héros sombre,
      version normale partout ailleurs (nav blanc, héros clair). */
   #nav :global(.logo-clair) {
