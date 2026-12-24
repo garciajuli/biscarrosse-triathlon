@@ -1,7 +1,7 @@
 ---
 /**
  * Carte d'un partenaire : son logo, en lien vers son site s'il est renseigné.
- * Niveaux de gris par défaut, couleurs au survol (cf. Partenaires.astro).
+ * Toujours affiché en couleurs.
  */
 import { withBase } from '../../lib/content';
 
@@ -14,10 +14,10 @@ interface Props {
 }
 const { nom, logo, lien, principal = false } = Astro.props;
 
-const carte = `group flex w-full items-center justify-center rounded-card border border-navy-100 bg-white px-6 transition duration-200 ${
+const carte = `flex w-full items-center justify-center rounded-card border border-navy-100 bg-white px-6 transition duration-200 ${
   principal ? 'h-36 sm:h-40' : 'h-24 sm:h-28'
 }`;
-const image = `${principal ? 'max-h-20 sm:max-h-24' : 'max-h-12 sm:max-h-14'} w-auto max-w-full object-contain grayscale opacity-70 transition duration-200 group-hover:grayscale-0 group-hover:opacity-100`;
+const image = `${principal ? 'max-h-20 sm:max-h-24' : 'max-h-12 sm:max-h-14'} w-auto max-w-full object-contain`;
 ---
 
 {
