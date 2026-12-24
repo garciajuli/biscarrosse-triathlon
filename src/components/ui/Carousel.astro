@@ -3,7 +3,10 @@
  * Carrousel de photos : défile automatiquement (pause au survol / focus),
  * flèches + points de navigation, swipe tactile natif. Respecte
  * prefers-reduced-motion (pas de défilement auto, saut instantané).
- * À n'utiliser qu'avec au moins 2 images (1 seule = image fixe côté appelant).
+ * Une seule image : photo fixe, sans flèches ni points.
+ *
+ * Paysage et portrait cohabitent : chaque photo est montrée en entier dans un
+ * cadre 4:3, et l'espace restant est rempli par la même photo, floutée.
  */
 import { withBase } from '../../lib/content';
 
@@ -19,11 +22,11 @@ const { images, class: className = '' } = Astro.props;
     {
       images.map((img, i) => (
         <li class="carrousel-slide">
+          <img class="carrousel-fond" src={withBase(img.src)} alt="" aria-hidden="true" loading="lazy" decoding="async" />
           <img
+            class="carrousel-photo"
             src={withBase(img.src)}
             alt={img.alt ?? ''}
-            width="1200"
-            height="1500"
             loading={i === 0 ? 'eager' : 'lazy'}
             decoding="async"
           />
@@ -32,24 +35,28 @@ const { images, class: className = '' } = Astro.props;
     }
   </ul>
 
-  <button type="button" class="carrousel-nav carrousel-prev" aria-label="Photo précédente">
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M15 5 8 12l7 7" />
-    </svg>
-  </button>
-  <button type="button" class="carrousel-nav carrousel-next" aria-label="Photo suivante">
-    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <path d="m9 5 7 7-7 7" />
-    </svg>
-  </button>
+  {
+    images.length > 1 && (
+      <>
+        <button type="button" class="carrousel-nav carrousel-prev" aria-label="Photo précédente">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 5 8 12l7 7" />
+          </svg>
+        </button>
+        <button type="button" class="carrousel-nav carrousel-next" aria-label="Photo suivante">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m9 5 7 7-7 7" />
+          </svg>
+        </button>
 
-  <div class="carrousel-points" role="group" aria-label="Choisir une photo">
-    {
-      images.map((_, i) => (
-        <button type="button" class="carrousel-point" data-point aria-label={`Aller à la photo ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'} />
-      ))
-    }
-  </div>
+        <div class="carrousel-points" role="group" aria-label="Choisir une photo">
+          {images.map((_, i) => (
+            <button type="button" class="carrousel-point" data-point aria-label={`Aller à la photo ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'} />
+          ))}
+        </div>
+      </>
+    )
+  }
 </div>
 
 <style>
@@ -73,14 +80,28 @@ const { images, class: className = '' } = Astro.props;
     display: none;
   }
   .carrousel-slide {
+    position: relative;
     flex: 0 0 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
     scroll-snap-align: center;
+    background: var(--color-navy-100);
   }
   .carrousel-slide img {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    height: 100%;
+  }
+  .carrousel-photo {
+    object-fit: contain;
+  }
+  /* Agrandi pour que le flou ne laisse pas de bord clair. */
+  .carrousel-fond {
     object-fit: cover;
+    transform: scale(1.15);
+    filter: blur(24px) brightness(0.85);
   }
 
   .carrousel-nav {

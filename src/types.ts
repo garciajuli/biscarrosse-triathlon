@@ -50,6 +50,8 @@ export interface Epreuve {
   discipline: 'triathlon';
   nom: string;
   edition?: string | null;
+  /** Logo de l'épreuve, affiché au-dessus du compte à rebours. */
+  logo?: string | null;
   accroche: string;
   /** Date ISO (AAAA-MM-JJ) ou null si pas encore connue. */
   date?: string | null;
@@ -57,6 +59,8 @@ export interface Epreuve {
   lieu?: string | null;
   /** Absent quand aucun format n'est saisi (Pages CMS omet les listes vides). */
   formats?: EpreuveFormat[];
+  /** Photos affichées sous les formats (absent = section masquée). */
+  photos?: { src: string; alt?: string }[];
   parcours?: string | null;
   /** Traces GPX des parcours (absent = pas encore de carte). */
   traces?: Trace[];

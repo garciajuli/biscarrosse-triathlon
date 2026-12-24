@@ -100,6 +100,10 @@ content:
     fields:
       - { name: nom, label: Nom de l'épreuve, type: string }
       - { name: edition, label: Édition (ex. Édition 2026), type: string }
+      - name: logo
+        label: "Logo de l'épreuve (PNG à fond transparent ou SVG)"
+        type: image
+        options: { path: public/uploads/logo }
       - { name: accroche, label: Accroche, type: text }
       - { name: date, label: Date, type: date, options: { format: yyyy-MM-dd } }
       - { name: heure, label: Heure de départ (ex. 9h00), type: string }
@@ -122,6 +126,13 @@ content:
               - { name: valeur, label: Distance (ex. 750 m), type: string }
           - { name: detail, label: Détail du format, type: text }
           - { name: prix, label: Tarif (ex. 35 €), type: string }
+      - name: photos
+        label: Photos (affichées sous les formats ; paysage ou portrait)
+        type: object
+        list: true
+        fields:
+          - { name: src, label: Photo, type: image }
+          - { name: alt, label: Description (accessibilité), type: string }
       - { name: parcours, label: Parcours, type: text }
       - name: traces
         label: Parcours (traces GPX)

@@ -2,6 +2,7 @@
 import SectionHeader from './ui/SectionHeader.astro';
 import DisciplineIcon from './ui/DisciplineIcon.astro';
 import Button from './ui/Button.astro';
+import Carousel from './ui/Carousel.astro';
 import Countdown from './Countdown.astro';
 import ParcoursCarte from './ParcoursCarte.astro';
 import { site, epreuves, dateLongue, estAVenir, iconesEpreuve, withBase } from '../lib/content';
@@ -48,6 +49,9 @@ const formats = (epreuve.formats ?? []).map((f) => ({ ...f, distances: f.distanc
 /* Pas de trace GPX saisie : la section carte disparaît entièrement. */
 const traces = epreuve.traces ?? [];
 
+/* Aucune photo déposée : la section photos disparaît. */
+const photos = (epreuve.photos ?? []).filter((p) => p.src);
+
 /* Encart au-dessus de la carte : décocher « Afficher » au CMS le retire. */
 const avertissementParcours = epreuve.avertissement_parcours?.actif
   ? epreuve.avertissement_parcours.texte
@@ -67,6 +71,11 @@ const autre = epreuves.find((e) => e.slug !== epreuve.slug);
 
   <div class="shell relative grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:py-24">
     <div>
+      {/* Sur mobile le chrono passe sous les boutons : le logo se place donc avant le titre. */}
+      {epreuve.logo && (
+        <img src={withBase(epreuve.logo)} alt={`Logo ${epreuve.nom}`} class="mb-7 h-32 w-auto max-w-full object-contain sm:h-36 lg:hidden" />
+      )}
+
       <p
         class="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/8 px-4 py-1.5 font-display text-sm font-semibold tracking-[0.16em] text-ocean-200 uppercase"
       >
@@ -131,9 +140,12 @@ const autre = epreuves.find((e) => e.slug !== epreuve.slug);
     </div>
 
     {
-      aVenir && dateCompteur && (
-        <div class="lg:justify-self-end">
-          <Countdown libelle={epreuve.nom} date={dateCompteur} />
+      (epreuve.logo || (aVenir && dateCompteur)) && (
+        <div class:list={['lg:justify-self-end', !(aVenir && dateCompteur) && 'hidden lg:block']}>
+          {epreuve.logo && (
+            <img src={withBase(epreuve.logo)} alt={`Logo ${epreuve.nom}`} class="mx-auto mb-8 hidden h-52 w-auto max-w-full object-contain lg:block" />
+          )}
+          {aVenir && dateCompteur && <Countdown libelle={epreuve.nom} date={dateCompteur} />}
         </div>
       )
     }
@@ -194,13 +206,18 @@ const autre = epreuves.find((e) => e.slug !== epreuve.slug);
   </div>
 </section>
 
+<!-- ===== Photos (sous les formats) ===== -->
 {
-  traces.length > 0 && (
-    <ParcoursCarte
-      traces={traces}
-      avertissement={avertissementParcours}
-      intro={'Visualise le tracé de chaque format, puis télécharge les GPX de chaque discipline pour les charger dans ta montre ou ton compteur.'}
-    />
+  photos.length > 0 && (
+    <section id="photos" class="scroll-mt-24 bg-white pb-20 sm:pb-24 lg:pb-28">
+      <div class="shell">
+        <SectionHeader eyebrow="En images" titre="L’épreuve en photos" centre class="reveal" />
+        <div class="reveal relative mx-auto mt-14 max-w-3xl">
+          <div class="absolute -top-3 -right-3 bottom-6 left-6 rounded-card bg-ocean-200/70" aria-hidden="true" />
+          <Carousel images={photos} class="relative" />
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -234,6 +251,17 @@ const autre = epreuves.find((e) => e.slug !== epreuve.slug);
     </dl>
   </div>
 </section>
+
+<!-- ===== Parcours GPX ===== -->
+{
+  traces.length > 0 && (
+    <ParcoursCarte
+      traces={traces}
+      avertissement={avertissementParcours}
+      intro={'Visualise le tracé de chaque format, puis télécharge les GPX de chaque discipline pour les charger dans ta montre ou ton compteur.'}
+    />
+  )
+}
 
 <!-- ===== Appel à l'action ===== -->
 <section class="bg-navy-900 py-16 text-white sm:py-20">
